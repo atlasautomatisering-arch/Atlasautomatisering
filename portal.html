@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Portal — Atlas Automation</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .portal-body {
+    min-height: 100vh;
+    background: #FAFBFC;
+  }
+
+  /* LOGIN */
+  .login-wrap {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+  .login-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    border-radius: 20px;
+    padding: 36px 32px 28px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .login-hero img { height: 52px; width: auto; margin: 0 auto 16px; }
+  .login-hero h2 { color: white; font-size: 20px; margin-bottom: 6px; }
+  .login-hero p { color: rgba(255,255,255,0.55); font-size: 14px; }
+  .login-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .login-card label { display: block; font-size: 13px; color: var(--grey); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .login-card input { width: 100%; margin-bottom: 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 14px; font-family: 'DM Sans', sans-serif; }
+  .login-card input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0,168,136,0.12); }
+  .login-btn { width: 100%; padding: 13px; background: var(--navy); color: white; border: none; border-radius: 999px; font-size: 15px; font-weight: 600; font-family: 'Outfit', sans-serif; cursor: pointer; transition: background 0.2s; }
+  .login-btn:hover { background: var(--teal); }
+  .login-hint { text-align: center; font-size: 12.5px; color: var(--grey-light); margin-top: 12px; }
+  .login-error { color: #C53030; font-size: 13px; text-align: center; margin-bottom: 10px; display: none; }
+
+  /* PORTAL CONTENT */
+  .portal-content { display: none; }
+  .portal-header {
+    background: var(--navy-deep);
+    padding: 0 32px;
+  }
+  .portal-header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+  }
+  .portal-brand { display: flex; align-items: center; gap: 10px; }
+  .portal-brand img { height: 40px; width: auto; }
+  .portal-brand-name { font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 600; color: white; }
+  .portal-brand-name span { color: rgba(255,255,255,0.45); font-weight: 400; }
+  .portal-header-right { display: flex; align-items: center; gap: 12px; }
+  .portal-badge { background: rgba(255,255,255,0.08); border: 0.5px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); font-size: 13px; padding: 6px 14px; border-radius: 999px; }
+  .portal-logout { background: none; border: 0.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); font-size: 13px; padding: 6px 14px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s; }
+  .portal-logout:hover { border-color: rgba(255,255,255,0.5); color: white; }
+
+  .portal-wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  /* ADMIN TABS */
+  .portal-tabs { display: flex; gap: 6px; padding: 32px 0 0; margin-bottom: 28px; }
+  .portal-tab { padding: 9px 20px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; cursor: pointer; border: 1px solid var(--line); background: white; color: var(--grey); transition: all 0.15s; }
+  .portal-tab.active { background: var(--navy); color: white; border-color: var(--navy); }
+
+  /* METRICS */
+  .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .metric-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; border-left: 3px solid var(--teal); }
+  .metric-card .m-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--grey); margin-bottom: 6px; }
+  .metric-card .m-value { font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 700; color: var(--navy); }
+
+  /* SECTION HEADER */
+  .section-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .section-bar h3 { font-size: 16px; font-weight: 600; color: var(--navy); }
+
+  /* CARDS */
+  .portal-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 0; margin-bottom: 16px; overflow: hidden; }
+  .portal-card-head { padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--grey); display: flex; align-items: center; gap: 6px; }
+  .portal-card-head::before { content: ''; width: 6px; height: 6px; background: var(--teal); border-radius: 50%; }
+
+  .data-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  .data-row:last-child { border-bottom: none; }
+  .data-row-left { display: flex; align-items: center; gap: 12px; }
+  .data-avatar { width: 38px; height: 38px; border-radius: 50%; background: rgba(0,168,136,0.1); border: 1px solid var(--teal-border); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: var(--teal); flex-shrink: 0; }
+  .data-name { font-size: 14px; font-weight: 500; color: var(--navy); }
+  .data-sub { font-size: 12px; color: var(--grey); margin-top: 1px; }
+  .data-right { display: flex; align-items: center; gap: 8px; }
+
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+  .badge-on { background: rgba(0,168,136,0.12); color: var(--teal); }
+  .badge-off { background: #F3F4F6; color: var(--grey); }
+  .badge-paid { background: rgba(0,168,136,0.12); color: var(--teal); }
+  .badge-open { background: rgba(186,117,23,0.12); color: #854F0B; }
+
+  .toggle-btn { width: 38px; height: 22px; border-radius: 11px; background: var(--line); border: none; position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }
+  .toggle-btn.on { background: var(--teal); }
+  .toggle-btn::after { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: white; top: 3px; left: 3px; transition: left 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+  .toggle-btn.on::after { left: 19px; }
+
+  /* FORM */
+  .form-box { background: white; border: 1px solid var(--teal-border); border-radius: var(--radius); padding: 24px; margin-bottom: 16px; }
+  .form-box .form-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); margin-bottom: 16px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { margin-bottom: 12px; }
+  .form-field label { display: block; font-size: 12px; color: var(--grey); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .form-field input, .form-field select { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--navy); }
+  .form-field input:focus, .form-field select:focus { outline: none; border-color: var(--teal); }
+  .form-actions { display: flex; gap: 8px; margin-top: 4px; }
+
+  .btn-portal { background: var(--navy); color: white; border: none; padding: 9px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s; font-family: 'Outfit', sans-serif; }
+  .btn-portal:hover { background: var(--teal); }
+  .btn-portal-outline { background: none; border: 1px solid var(--line); color: var(--grey); padding: 9px 18px; border-radius: 999px; font-size: 13px; cursor: pointer; transition: all 0.15s; }
+  .btn-portal-outline:hover { border-color: var(--teal); color: var(--teal); }
+  .btn-add { background: var(--navy); color: white; border: none; padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .btn-add:hover { background: var(--teal); }
+  .btn-del { background: none; border: 1px solid #FCA5A5; color: #C53030; padding: 6px 10px; border-radius: var(--radius-sm); font-size: 12px; cursor: pointer; }
+
+  .empty-state { text-align: center; padding: 32px; color: var(--grey); font-size: 14px; }
+  .code-chip { background: rgba(0,168,136,0.1); border: 1px solid var(--teal-border); color: var(--teal); font-size: 12px; font-weight: 600; font-family: monospace; padding: 4px 10px; border-radius: var(--radius-sm); cursor: pointer; letter-spacing: 0.05em; }
+  .code-chip:hover { background: rgba(0,168,136,0.2); }
+
+  /* CLIENT VIEW */
+  .client-welcome { padding: 32px 0 0; }
+  .welcome-card { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%); border-radius: 20px; padding: 32px 36px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  .welcome-card h2 { color: white; font-size: 22px; margin-bottom: 4px; }
+  .welcome-card p { color: rgba(255,255,255,0.55); font-size: 14px; }
+  .welcome-logo { height: 44px; width: auto; opacity: 0.85; }
+
+  @media (max-width: 880px) {
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .welcome-card { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body class="portal-body">
+
+<!-- HEADER (alleen zichtbaar als ingelogd) -->
+<div id="portalHeader" style="display:none">
+  <div class="portal-header">
+    <div class="portal-header-inner">
+      <div class="portal-brand">
+        <img src="assets/logo.png" alt="Atlas Automation">
+      </div>
+      <div class="portal-header-right">
+        <span class="portal-badge" id="portalBadge">Beheerpaneel</span>
+        <button class="portal-logout" onclick="doLogout()">Uitloggen</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN SCHERM -->
+<div id="loginScreen">
+  <div class="login-wrap">
+    <div class="login-hero">
+      <img src="assets/logo.png" alt="Atlas Automation">
+      <h2>Client Portal</h2>
+      <p>Log in met uw wachtwoord of klantcode</p>
+    </div>
+    <div class="login-card">
+      <div class="login-error" id="loginError">Ongeldige code. Probeer het opnieuw.</div>
+      <label>Wachtwoord of klantcode</label>
+      <input type="password" id="loginInput" placeholder="Voer uw code in..." />
+      <button class="login-btn" onclick="doLogin()">Inloggen →</button>
+      <div class="login-hint">Geen code? Neem contact op via atlasautomatisering@gmail.com</div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN SCHERM -->
+<div id="adminScreen" style="display:none">
+  <div class="portal-wrap">
+    <div class="portal-tabs">
+      <button class="portal-tab active" onclick="adminTab('clients')">👥 Klanten</button>
+      <button class="portal-tab" onclick="adminTab('systems')">⚙️ Systemen</button>
+      <button class="portal-tab" onclick="adminTab('facturen')">📄 Facturen</button>
+    </div>
+
+    <!-- KLANTEN -->
+    <div id="tabClients">
+      <div class="section-bar">
+        <h3>Klanten</h3>
+        <button class="btn-add" onclick="toggleForm('addClientForm')">+ Klant toevoegen</button>
+      </div>
+
+      <div class="form-box" id="addClientForm" style="display:none">
+        <div class="form-title">Nieuwe klant toevoegen</div>
+        <div class="form-field"><label>Bedrijfsnaam</label><input type="text" id="nc_name" placeholder="Bijv. Bakkerij de Wit" /></div>
+        <div class="form-grid">
+          <div class="form-field"><label>Contactpersoon</label><input type="text" id="nc_contact" placeholder="Naam" /></div>
+          <div class="form-field"><label>E-mailadres</label><input type="text" id="nc_email" placeholder="naam@bedrijf.nl" /></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-portal" onclick="addClient()">Opslaan</button>
+          <button class="btn-portal-outline" onclick="toggleForm('addClientForm')">Annuleren</button>
+        </div>
+      </div>
+
+      <div class="portal-card" id="clientCard">
+        <div class="portal-card-head">Klantenoverzicht</div>
+        <div id="clientList"><div class="empty-state">Nog geen klanten aangemaakt.</div></div>
+      </div>
+    </div>
+
+    <!-- SYSTEMEN -->
+    <div id="tabSystems" style="display:none">
+      <div class="section-bar"><h3>Systemen</h3></div>
+      <div class="form-box">
+        <div class="form-title">Systeem toevoegen</div>
+        <div class="form-grid">
+          <div class="form-field"><label>Klant</label><select id="ns_client"></select></div>
+          <div class="form-field"><label>Type systeem</label>
+            <select id="ns_type">
+              <option>Betalingsherinnering</option>
+              <option>Klant Intake Automatisering</option>
+              <option>Klantfeedback Agent</option>
+              <option>Afspraak Reminder Tool</option>
+              <option>Lead Follow-up</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field"><label>Startdatum</label><input type="date" id="ns_date" /></div>
+        <button class="btn-portal" onclick="addSystem()">Systeem toevoegen</button>
+      </div>
+      <div class="portal-card">
+        <div class="portal-card-head">Alle systemen</div>
+        <div id="systemList"><div class="empty-state">Nog geen systemen toegevoegd.</div></div>
+      </div>
+    </div>
+
+    <!-- FACTUREN -->
+    <div id="tabFacturen" style="display:none">
+      <div class="section-bar"><h3>Facturen</h3></div>
+      <div class="form-box">
+        <div class="form-title">Factuur toevoegen</div>
+        <div class="form-grid">
+          <div class="form-field"><label>Klant</label><select id="nf_client"></select></div>
+          <div class="form-field"><label>Factuurnummer</label><input type="text" id="nf_num" placeholder="2026-001" /></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-field"><label>Bedrag (€)</label><input type="number" id="nf_amount" placeholder="275" /></div>
+          <div class="form-field"><label>Datum</label><input type="date" id="nf_date" /></div>
+        </div>
+        <div class="form-field"><label>Status</label>
+          <select id="nf_status"><option value="open">Openstaand</option><option value="paid">Betaald</option></select>
+        </div>
+        <button class="btn-portal" onclick="addFactuur()">Factuur toevoegen</button>
+      </div>
+      <div class="portal-card">
+        <div class="portal-card-head">Alle facturen</div>
+        <div id="facList"><div class="empty-state">Nog geen facturen toegevoegd.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENT SCHERM -->
+<div id="clientScreen" style="display:none">
+  <div class="portal-wrap">
+    <div class="client-welcome">
+      <div class="welcome-card">
+        <div>
+          <h2 id="welcomeName">Welkom</h2>
+          <p>Uw persoonlijke overzicht bij Atlas Automation</p>
+        </div>
+        <img src="assets/logo.png" alt="Atlas Automation" class="welcome-logo">
+      </div>
+
+      <div class="metrics-grid" id="clientMetrics"></div>
+
+      <div class="portal-card">
+        <div class="portal-card-head">Uw actieve systemen</div>
+        <div id="clientSystems"><div class="empty-state">Geen systemen gevonden.</div></div>
+      </div>
+
+      <div class="portal-card" style="margin-bottom:48px">
+        <div class="portal-card-head">Factuuroverzicht</div>
+        <div id="clientFacturen"><div class="empty-state">Geen facturen gevonden.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let db = { clients: [], systems: [], facturen: [] };
+const ADMIN = 'FKviola07';
+
+// Storage
+async function load() {
+  try { const r = await window.storage.get('atlas_portal_db'); if(r) db = JSON.parse(r.value); } catch(e) {}
+}
+async function save() {
+  try { await window.storage.set('atlas_portal_db', JSON.stringify(db)); } catch(e) {}
+}
+
+// Helpers
+function genCode() { return Math.random().toString(36).substring(2,8).toUpperCase(); }
+function ini(n) { return n.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase(); }
+function fmt(n) { return '€' + n.toLocaleString('nl-NL', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function today() { return new Date().toISOString().split('T')[0]; }
+
+// Login / logout
+function doLogin() {
+  const v = document.getElementById('loginInput').value.trim();
+  document.getElementById('loginError').style.display = 'none';
+  if (v === ADMIN) {
+    showAdmin();
+  } else {
+    const c = db.clients.find(x => x.code === v.toUpperCase());
+    if (c) showClient(c);
+    else {
+      document.getElementById('loginError').style.display = 'block';
+      document.getElementById('loginInput').style.borderColor = '#FCA5A5';
+      setTimeout(() => document.getElementById('loginInput').style.borderColor = '', 2000);
+    }
+  }
+}
+
+function doLogout() {
+  document.getElementById('loginInput').value = '';
+  document.getElementById('loginScreen').style.display = 'block';
+  document.getElementById('adminScreen').style.display = 'none';
+  document.getElementById('clientScreen').style.display = 'none';
+  document.getElementById('portalHeader').style.display = 'none';
+}
+
+function showAdmin() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('portalHeader').style.display = 'block';
+  document.getElementById('adminScreen').style.display = 'block';
+  document.getElementById('clientScreen').style.display = 'none';
+  document.getElementById('portalBadge').textContent = '🛡 Beheerpaneel';
+  renderClients(); refreshSelects();
+}
+
+function showClient(c) {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('portalHeader').style.display = 'block';
+  document.getElementById('adminScreen').style.display = 'none';
+  document.getElementById('clientScreen').style.display = 'block';
+  document.getElementById('portalBadge').textContent = c.name;
+  document.getElementById('welcomeName').textContent = 'Welkom, ' + (c.contact || c.name);
+  renderClientView(c);
+}
+
+// Admin tabs
+function adminTab(tab) {
+  const tabs = ['clients','systems','facturen'];
+  document.querySelectorAll('.portal-tab').forEach((t,i) => t.classList.toggle('active', tabs[i] === tab));
+  document.getElementById('tabClients').style.display = tab === 'clients' ? 'block' : 'none';
+  document.getElementById('tabSystems').style.display = tab === 'systems' ? 'block' : 'none';
+  document.getElementById('tabFacturen').style.display = tab === 'facturen' ? 'block' : 'none';
+  if (tab === 'systems') renderSystems();
+  if (tab === 'facturen') renderFac();
+}
+
+function toggleForm(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// CLIENTS
+async function addClient() {
+  const name = document.getElementById('nc_name').value.trim();
+  const contact = document.getElementById('nc_contact').value.trim();
+  const email = document.getElementById('nc_email').value.trim();
+  if (!name) return;
+  db.clients.push({ id: Date.now(), name, contact, email, code: genCode() });
+  await save();
+  ['nc_name','nc_contact','nc_email'].forEach(id => document.getElementById(id).value = '');
+  toggleForm('addClientForm');
+  renderClients(); refreshSelects();
+}
+
+async function removeClient(id) {
+  if (!confirm('Klant verwijderen? Dit verwijdert ook alle bijbehorende systemen en facturen.')) return;
+  db.clients = db.clients.filter(c => c.id !== id);
+  db.systems = db.systems.filter(s => s.clientId !== id);
+  db.facturen = db.facturen.filter(f => f.clientId !== id);
+  await save(); renderClients(); refreshSelects();
+}
+
+function renderClients() {
+  const el = document.getElementById('clientList');
+  if (!db.clients.length) { el.innerHTML = '<div class="empty-state">Nog geen klanten aangemaakt.</div>'; return; }
+  el.innerHTML = db.clients.map(c => `
+    <div class="data-row">
+      <div class="data-row-left">
+        <div class="data-avatar">${ini(c.name)}</div>
+        <div>
+          <div class="data-name">${c.name}</div>
+          <div class="data-sub">${c.contact || ''} ${c.email ? '· '+c.email : ''}</div>
+        </div>
+      </div>
+      <div class="data-right">
+        <span class="code-chip" onclick="navigator.clipboard?.writeText('${c.code}'); this.textContent='Gekopieerd!'; setTimeout(()=>this.textContent='${c.code}',1500)" title="Klik om te kopiëren">${c.code}</span>
+        <button class="btn-del" onclick="removeClient(${c.id})">✕</button>
+      </div>
+    </div>`).join('');
+}
+
+// SYSTEMS
+async function addSystem() {
+  const clientId = parseInt(document.getElementById('ns_client').value);
+  const type = document.getElementById('ns_type').value;
+  const date = document.getElementById('ns_date').value;
+  if (!clientId || !date) return;
+  db.systems.push({ id: Date.now(), clientId, type, startDate: date, active: true });
+  await save(); document.getElementById('ns_date').value = today(); renderSystems();
+}
+
+async function toggleSystem(id) {
+  const s = db.systems.find(x => x.id === id);
+  if (s) { s.active = !s.active; await save(); renderSystems(); }
+}
+
+async function removeSystem(id) {
+  db.systems = db.systems.filter(s => s.id !== id);
+  await save(); renderSystems();
+}
+
+function renderSystems() {
+  const el = document.getElementById('systemList');
+  if (!db.systems.length) { el.innerHTML = '<div class="empty-state">Nog geen systemen toegevoegd.</div>'; return; }
+  el.innerHTML = db.systems.map(s => {
+    const c = db.clients.find(x => x.id === s.clientId);
+    return `<div class="data-row">
+      <div class="data-row-left">
+        <div class="data-avatar">⚙️</div>
+        <div>
+          <div class="data-name">${s.type}</div>
+          <div class="data-sub">${c ? c.name : '—'} · Actief sinds ${s.startDate}</div>
+        </div>
+      </div>
+      <div class="data-right">
+        <button class="toggle-btn ${s.active?'on':''}" onclick="toggleSystem(${s.id})" aria-label="aan/uit"></button>
+        <button class="btn-del" onclick="removeSystem(${s.id})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// FACTUREN
+async function addFactuur() {
+  const clientId = parseInt(document.getElementById('nf_client').value);
+  const num = document.getElementById('nf_num').value.trim();
+  const amount = parseFloat(document.getElementById('nf_amount').value);
+  const date = document.getElementById('nf_date').value;
+  const status = document.getElementById('nf_status').value;
+  if (!clientId || !num || !amount || !date) return;
+  db.facturen.push({ id: Date.now(), clientId, num, amount, date, status });
+  await save();
+  ['nf_num','nf_amount'].forEach(id => document.getElementById(id).value = '');
+  renderFac();
+}
+
+async function toggleFac(id) {
+  const f = db.facturen.find(x => x.id === id);
+  if (f) { f.status = f.status === 'paid' ? 'open' : 'paid'; await save(); renderFac(); }
+}
+
+async function removeFac(id) {
+  db.facturen = db.facturen.filter(f => f.id !== id);
+  await save(); renderFac();
+}
+
+function renderFac() {
+  const el = document.getElementById('facList');
+  if (!db.facturen.length) { el.innerHTML = '<div class="empty-state">Nog geen facturen toegevoegd.</div>'; return; }
+  el.innerHTML = db.facturen.map(f => {
+    const c = db.clients.find(x => x.id === f.clientId);
+    return `<div class="data-row">
+      <div class="data-row-left">
+        <div class="data-avatar">📄</div>
+        <div>
+          <div class="data-name">${f.num} ${c ? '· '+c.name : ''}</div>
+          <div class="data-sub">${f.date}</div>
+        </div>
+      </div>
+      <div class="data-right">
+        <span style="font-size:14px;font-weight:600;color:var(--navy)">${fmt(f.amount)}</span>
+        <span class="badge ${f.status==='paid'?'badge-paid':'badge-open'}" style="cursor:pointer" onclick="toggleFac(${f.id})">${f.status==='paid'?'✓ Betaald':'Openstaand'}</span>
+        <button class="btn-del" onclick="removeFac(${f.id})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// CLIENT VIEW
+function renderClientView(client) {
+  const systems = db.systems.filter(s => s.clientId === client.id);
+  const facturen = db.facturen.filter(f => f.clientId === client.id);
+  const active = systems.filter(s => s.active).length;
+  const openAmount = facturen.filter(f => f.status === 'open').reduce((a,f) => a+f.amount, 0);
+  const paidAmount = facturen.filter(f => f.status === 'paid').reduce((a,f) => a+f.amount, 0);
+
+  document.getElementById('clientMetrics').innerHTML = `
+    <div class="metric-card"><div class="m-label">Actieve systemen</div><div class="m-value">${active} / ${systems.length}</div></div>
+    <div class="metric-card"><div class="m-label">Openstaand bedrag</div><div class="m-value">${fmt(openAmount)}</div></div>
+    <div class="metric-card"><div class="m-label">Totaal betaald</div><div class="m-value">${fmt(paidAmount)}</div></div>`;
+
+  document.getElementById('clientSystems').innerHTML = systems.length
+    ? systems.map(s => `<div class="data-row">
+        <div class="data-row-left">
+          <div class="data-avatar">⚙️</div>
+          <div>
+            <div class="data-name">${s.type}</div>
+            <div class="data-sub">Actief sinds ${s.startDate}</div>
+          </div>
+        </div>
+        <span class="badge ${s.active?'badge-on':'badge-off'}">${s.active?'● Actief':'Inactief'}</span>
+      </div>`).join('')
+    : '<div class="empty-state">Geen systemen gevonden. Neem contact op als u dit verwacht.</div>';
+
+  document.getElementById('clientFacturen').innerHTML = facturen.length
+    ? facturen.map(f => `<div class="data-row">
+        <div class="data-row-left">
+          <div class="data-avatar">📄</div>
+          <div>
+            <div class="data-name">${f.num}</div>
+            <div class="data-sub">${f.date}</div>
+          </div>
+        </div>
+        <div class="data-right">
+          <span style="font-size:14px;font-weight:600;color:var(--navy)">${fmt(f.amount)}</span>
+          <span class="badge ${f.status==='paid'?'badge-paid':'badge-open'}">${f.status==='paid'?'✓ Betaald':'Openstaand'}</span>
+        </div>
+      </div>`).join('')
+    : '<div class="empty-state">Geen facturen gevonden.</div>';
+}
+
+function refreshSelects() {
+  ['ns_client','nf_client'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    sel.innerHTML = db.clients.length
+      ? db.clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('')
+      : '<option value="">Geen klanten beschikbaar</option>';
+  });
+}
+
+// INIT
+(async () => {
+  await load();
+  document.getElementById('loginInput').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+  document.getElementById('ns_date').value = today();
+  document.getElementById('nf_date').value = today();
+})();
+</script>
+
+</body>
+</html>

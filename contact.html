@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Atlas Automation</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .page-hero {
+    background: linear-gradient(180deg, #FAFBFC 0%, #F3F7F6 100%);
+    padding: 64px 0 56px;
+    text-align: center;
+  }
+  .page-hero h1 { font-size: 42px; margin-bottom: 14px; }
+  .page-hero p { color: var(--grey); font-size: 17px; max-width: 560px; margin: 0 auto; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .contact-method {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .contact-method .m-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: var(--teal-dim);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 21px;
+    margin-bottom: 14px;
+  }
+  .contact-method h3 { font-size: 18px; margin-bottom: 4px; }
+  .contact-method p { font-size: 14px; color: var(--grey); margin-bottom: 14px; }
+  .contact-method a.method-link {
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .contact-method a.method-link:hover { color: var(--teal); }
+
+  .calendly-box {
+    grid-column: 1 / -1;
+    background: var(--navy-deep);
+    border-radius: var(--radius);
+    padding: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .calendly-box h3 { color: white; font-size: 22px; margin-bottom: 8px; }
+  .calendly-box p { color: rgba(255,255,255,0.6); font-size: 14.5px; max-width: 400px; }
+
+  .team-contacts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .person-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .person-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .person-info h4 { font-size: 16px; margin-bottom: 2px; }
+  .person-info .person-role { font-size: 12.5px; color: var(--teal); font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .person-info a { font-size: 13.5px; color: var(--grey); display: block; }
+  .person-info a:hover { color: var(--navy); }
+
+  .faq-list { display: flex; flex-direction: column; gap: 14px; }
+  .faq-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+  }
+  .faq-item h4 { font-size: 15.5px; margin-bottom: 6px; }
+  .faq-item p { font-size: 14px; color: var(--grey); }
+
+  @media (max-width: 880px) {
+    .contact-grid, .team-contacts { grid-template-columns: 1fr; }
+    .calendly-box { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.png" alt="Atlas Automation">
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="diensten.html">Diensten</a>
+      <a href="over-ons.html">Over ons</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="https://calendly.com/atlasautomation" class="nav-cta" target="_blank">Plan een gesprek</a>
+<a href="portal.html" class="nav-cta" style="background: var(--teal); margin-left: 6px;">Client Portal</a>
+    </nav>
+    <button class="mobile-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Contact</div>
+    <h1>Laten we kijken wat we voor u kunnen automatiseren</h1>
+    <p>Mail, bel, of plan direct een gesprek in — wat het makkelijkst voor u is.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-method">
+        <div class="m-icon">✉️</div>
+        <h3>Mail ons</h3>
+        <p>Stuur uw vraag of situatie en we reageren binnen 1 werkdag.</p>
+        <a class="method-link" href="mailto:atlasautomatisering@gmail.com">atlasautomatisering@gmail.com →</a>
+      </div>
+      <div class="contact-method">
+        <div class="m-icon">📞</div>
+        <h3>Bel ons</h3>
+        <p>Liever direct iemand aan de lijn? Bel ons gerust op werkdagen.</p>
+        <a class="method-link" href="tel:+31623846183">+31 6 238 461 83 →</a>
+      </div>
+
+      <div class="calendly-box">
+        <div>
+          <h3>Plan direct een gratis gesprek</h3>
+          <p>Kies zelf een moment dat u schikt — 15 minuten, geen verplichtingen.</p>
+        </div>
+        <a href="https://calendly.com/atlasautomation" class="btn btn-light">Open Calendly →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" style="background: var(--paper);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Direct contact</div>
+      <h2>Of neem rechtstreeks contact op met een van ons</h2>
+    </div>
+    <div class="team-contacts">
+      <div class="person-card">
+        <div class="person-avatar">AL</div>
+        <div class="person-info">
+          <h4>Alekss Levics</h4>
+          <div class="person-role">Oprichter</div>
+          <a href="mailto:atlasautomatisering@gmail.com">atlasautomatisering@gmail.com</a>
+          <a href="tel:+31623846183">+31 6 238 461 83</a>
+        </div>
+      </div>
+      <div class="person-card">
+        <div class="person-avatar">FN</div>
+        <div class="person-info">
+          <h4>Finn Nieuweboer</h4>
+          <div class="person-role">Mede-oprichter</div>
+          <a href="mailto:atlasautofinn@gmail.com">atlasautofinn@gmail.com</a>
+          <a href="tel:+31625544147">+31 6 25 54 41 47</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Veelgestelde vragen</div>
+      <h2>Voor we beginnen</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h4>Hoe lang duurt het voordat mijn automatisering werkt?</h4>
+        <p>Na het eerste gesprek bouwen wij het systeem, meestal binnen 2 tot 5 werkdagen. Daarna plannen we een tweede gesprek om het samen over te dragen.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Moet ik zelf iets technisch kunnen?</h4>
+        <p>Nee. Wij bouwen alles en leggen tijdens de overdracht precies uit hoe het werkt. U gebruikt enkel het resultaat.(Dit geldt niet als het systeem volledig gekocht en geintegreerd wordt door u)</p>
+      </div>
+      <div class="faq-item">
+        <h4>Wat als ik na de oplevering een probleem heb?</h4>
+        <p>U heeft standaard 14 dagen kosteloze ondersteuning na oplevering. Daarna kunnen we afspraken maken over doorlopende support.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Kan ik later een module toevoegen?</h4>
+        <p>Ja, u kunt altijd later een extra automatisering laten toevoegen aan uw bestaande systeem. Dit doet u door simpelweg een berichtje naar ons te sturen!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/logo.png" alt="Atlas Automation">
+      <p>Wij bouwen automatiseringen die ondernemers tijd en geld besparen zonder technische rompslomp.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Pagina's</h4>
+      <a href="index.html">Home</a>
+      <a href="diensten.html">Diensten</a>
+      <a href="over-ons.html">Over ons</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:atlasautomatisering@gmail.com">atlasautomatisering@gmail.com</a>
+      <a href="tel:+31623846183">+31 6 238 461 83</a>
+      <a href="https://calendly.com/atlasautomation">calendly.com/atlasautomation</a>
+    </div>
+    <div class="footer-col">
+      <h4>Vind ons op</h4>
+      <a href="https://www.instagram.com/atlasautomatisering/" target="_blank">Instagram — @atlasautomatisering</a>
+      <a href="https://x.com/Atlasautomate" target="_blank">X — @atlasautomate</a>
+      <a href="https://www.tiktok.com/@atlasautomatisering" target="_blank">TikTok — @atlasautomatisering</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Atlas Automation. Alle rechten voorbehouden.</span>
+    <span>Hoorn, Nederland</span>
+  </div>
+</footer>
+<script>
+  const toggle = document.querySelector('.mobile-toggle');
+  const nav = document.querySelector('.main-nav');
+  toggle.addEventListener('click', () => {
+    nav.classList.toggle('nav-open');
+  });
+</script>
+</body>
+</html>
